@@ -12,6 +12,11 @@
     "build:003": "node scripts/build-work.mjs 003_laundromat_2355",
     "qa:001": "node scripts/qa-audit.mjs 001_crush_2026_squishy",
     "qa:002": "node scripts/qa-audit.mjs 002_2027_precision_tap",
-    "qa:003": "node scripts/qa-audit.mjs 003_laundromat_2355"
+    "qa:003": "node scripts/qa-audit.mjs 003_laundromat_2355",
+    "build:004": "node scripts/build-work.mjs 004_rainy_kitten",
+    "qa:004": "node scripts/qa-audit.mjs 004_rainy_kitten",
+    "frames:004": "node scripts/qa-audit.mjs 004_rainy_kitten --frames",
+    "build:005": "node scripts/build-work.mjs 005_beat_the_algorithm",
+    "qa:005": "node scripts/qa-oracle.mjs && node scripts/qa-audit.mjs 005_beat_the_algorithm && node scripts/qa-beat.mjs"
   }
 }

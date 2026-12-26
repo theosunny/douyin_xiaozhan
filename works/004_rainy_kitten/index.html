@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>雨夜玄关的湿小猫</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../core/base.css">
+  <link rel="stylesheet" href="./night.css">
+  <link rel="preload" as="image" href="art/door.webp">
+  <link rel="preload" as="image" href="art/kitten.webp">
+</head>
+<body>
+<main class="dy-stage" data-mode="feed">
+  <canvas id="house" class="dy-canvas"></canvas>
+  <canvas id="cat" aria-hidden="true"></canvas>
+  <canvas id="rain" class="dy-canvas"></canvas>
+  <div id="hands" role="application" aria-label="雨夜玄关的湿小猫"></div>
+  <nav>
+    <button id="volume" class="dy-btn" aria-label="静音" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M4 10h3l5-4v12l-5-4H4z"/><path class="sound" d="M15 9q3 3 0 6M18 6q6 6 0 12"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg>
+    </button>
+    <button id="enter" class="dy-btn" aria-label="进入玄关">
+      <svg viewBox="0 0 24 24"><path d="M10 5H5v5m9-5h5v5M5 14v5h5m9-5v5h-5"/></svg>
+    </button>
+  </nav>
+  <article hidden>
+    <canvas id="paper" width="600" height="336"></canvas>
+    <h1>今晚的留宿记录</h1>
+    <div class="facts"><time></time><span id="duration"></span><span>呼噜 26 Hz</span></div>
+    <footer>
+      <button class="dy-btn" id="stay">再陪它一会儿</button>
+      <button class="dy-btn" id="again">重新开始</button>
+    </footer>
+  </article>
+</main>
+<script type="module" src="./night.js"></script>
+</body>
+</html>

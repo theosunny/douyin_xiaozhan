@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b252f">
+<link rel="icon" href="data:,">
+<title>《看你了》</title>
+<link rel="stylesheet" href="../../core/base.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main class="dy-stage" aria-label="《看你了》。每轮按左或右，读心之眼提前猜你的选择，别被看穿！">
+  <canvas id="steel" class="dy-canvas" aria-hidden="true"></canvas>
+  <div id="rack">
+    <canvas id="unit" aria-hidden="true"></canvas>
+    <button id="sound" aria-label="静音" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="M16 9l6 6m0-6-6 6"/></svg>
+    </button>
+    <button id="trophy" aria-label="个人战绩与进化档案">
+      <svg viewBox="0 0 24 24"><path d="M6 4h12v4q0 7-6 7T6 8zM6 6H2q0 6 5 6m11-6h4q0 6-5 6M12 15v5m-5 0h10"/></svg>
+    </button>
+    <button id="expand" aria-label="进入详情，透视算法">
+      <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+    </button>
+    <button id="stop" aria-label="退出无尽对抗" disabled><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+    <button id="surrender" aria-label="投降，返回步数选择" disabled></button>
+    <div id="gears" role="group" aria-label="选择挑战步数"></div>
+    <div id="play">
+      <button class="key" id="L" aria-label="按左" aria-keyshortcuts="ArrowLeft A"></button>
+      <button class="key" id="R" aria-label="按右" aria-keyshortcuts="ArrowRight D"></button>
+    </div>
+    <section id="report" hidden aria-label="《看你了》人类自由意志诊断单">
+      <article>
+        <h1><span>看你了</span>人类自由意志诊断单</h1>
+        <div id="ticket"><span id="player"></span><span id="edition"></span><span id="versus"></span></div>
+        <div class="score"><span>自由意志<br>残余</span><strong></strong></div>
+        <h2></h2>
+        <div id="roundStats"></div>
+        <div id="stamps"><span id="gold">NEW RECORD</span><span id="red"></span></div>
+        <dl></dl>
+        <canvas id="strip" width="476" height="84"></canvas>
+        <footer><span id="caught"></span><span id="escaped"></span></footer>
+      <div id="dare"></div>
+      </article>
+      <button id="again">再来 30 步</button>
+      <button id="more">算法透视<br>无尽对抗</button>
+    </section>
+    <section id="archive" hidden role="dialog" aria-label="个人战绩" aria-modal="true">
+      <header>个人战绩 <span id="identity"></span><button id="close" aria-label="关闭个人战绩">×</button></header>
+      <button id="rename" aria-label="修改代号"></button>
+      <div id="editor" hidden><input id="alias" aria-label="代号，2 到 8 字" maxlength="16"><button id="confirm">保存</button></div>
+      <div id="limits"></div>
+      <div id="mine">
+        <div class="stock"><div id="maxima"></div><div id="totals"></div></div>
+        <h3>个人战绩 · TOP 5</h3><div class="columns"><span>称号</span><span>得分</span><span>连击</span><span>对手</span><span>日期</span></div>
+        <div id="history"></div>
+        <div id="memory"><div><b>读心之眼 · 进化档案</b><div id="level"></div><progress id="evolution" max="300"></progress></div><button id="resetAI"></button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>

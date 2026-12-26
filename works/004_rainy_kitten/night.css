@@ -1,0 +1,32 @@
+body { background: #151d20 }
+canvas { pointer-events: none }
+#cat, #hands, nav, article { position:absolute }
+#hands { cursor:pointer; clip-path:inset(0) }
+[data-mode="detail"] #hands { touch-action:none }
+nav { top:var(--dy-safe-top); right:78px; display:flex }
+nav button { width:44px; height:44px; will-change:opacity }
+nav svg { width:24px; fill:none; stroke:#faefdb; stroke-width:1.45; stroke-linejoin:round; stroke-linecap:round }
+[data-mode="detail"] #enter { opacity:0; pointer-events:none }
+.mute, [aria-pressed="true"] .sound { visibility:hidden }
+[aria-pressed="true"] .mute { visibility:visible }
+article {
+  width:min(294px, calc(100% - 82px)); left:max(14px, calc(50% - 170px));
+  bottom:max(var(--dy-safe-bottom), 6vh); padding:24px 20px 9px;
+  color:#302d2a; transform:rotate(-2deg); animation:arrive 1.2s ease-out;
+  font-family:"Songti SC", STSong, serif;
+}
+@keyframes arrive { from { transform:translateY(40px) rotate(2deg); opacity:0 } }
+#paper { width:100%; height:100%; position:absolute; inset:0; z-index:-1 }
+h1 { font-size:20px; font-weight:600; letter-spacing:.12em; margin:0 }
+.facts, footer { display:flex; justify-content:space-between; align-items:center }
+.facts { font-size:13px; margin:13px 0; font-variant-numeric:tabular-nums }
+footer { border-top:1px dashed #806f5d82 }
+footer button { font-size:14px; letter-spacing:.04em; min-height:44px; color:#45413b }
+#stay { font-weight:bold; color:#1d4745 }
+@media(max-height:650px) {
+  article { bottom:var(--dy-safe-bottom); padding-top:14px }
+  .facts { margin:6px 0 }
+}
+/* Keep geometry fixed across the Feed tap, exposing the extra margins in detail. */
+#hands { inset:var(--dy-safe-top) 60px var(--dy-safe-bottom) 0 }
+[data-mode="feed"] #hands { clip-path:inset(0 18px calc(158px - var(--dy-safe-bottom)) 0) }

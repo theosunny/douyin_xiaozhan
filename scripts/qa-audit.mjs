@@ -31,6 +31,8 @@ const MIME = {
   '.mjs': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webp': 'image/webp',
+  '.mp3': 'audio/mpeg',
 };
 
 const FORBIDDEN_PATTERNS = [
@@ -135,11 +137,17 @@ class CdpClient {
 }
 
 async function runBrowserPlaytest(workId, distDir) {
+  const chromePath = [
+    process.env.CHROME_PATH,
+    '/usr/bin/google-chrome',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  ].find(p => p && fs.existsSync(p));
+  if (!chromePath) throw Error('Set CHROME_PATH to a Chrome executable');
   const { server, port } = await startStaticServer(distDir);
   const cdpPort = 9300 + Math.floor(Math.random() * 500);
   const userDataDir = `/tmp/dy-qa-v2-${workId}-${Date.now()}`;
   const chrome = spawn(
-    '/usr/bin/google-chrome',
+    chromePath,
     [
       '--headless=new',
       '--no-sandbox',
@@ -288,6 +296,10 @@ async function runBrowserPlaytest(workId, distDir) {
     await tap(165, 360);
     await new Promise((r) => setTimeout(r, 180));
 
+    if (workId === '004_rainy_kitten' && process.argv.includes('--frames')) {
+      const { playNight } = await import('./qa-rainy.mjs');
+      await playNight({ cdp, port, snap, setViewport });
+    }
     cdp.close();
     return {
       consoleErrors,
@@ -380,6 +392,7 @@ async function auditWork(workId) {
     console.log(`Binaural Pan Causality: left=${live.leftPan.toFixed(2)}, right=${live.rightPan.toFixed(2)}`);
   }
   console.log(`Screenshots: ${path.relative(ROOT, live.shotDir)}`);
+  console.log(`Console errors: ${live.consoleErrors.length} | Exceptions: ${live.exceptions.length} | External requests: ${live.externalRequests.length} | Saved keys: ${live.persistedKeys}`);
 
   if (errors.length > 0) {
     console.error('FAILED:');
@@ -398,7 +411,7 @@ const targets =
         .filter((d) => d.isDirectory() && fs.existsSync(path.join(WORKS_DIR, d.name, 'index.html')))
         .map((d) => d.name)
         .sort()
-    : args;
+    : args.filter(arg => arg !== '--frames');
 
 let allPassed = true;
 for (const workId of targets) {
