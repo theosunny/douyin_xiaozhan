@@ -1,0 +1,17 @@
+{
+  "name": "douyin-xiaozhan-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "High-craft Douyin Xiaozhan interactive content factory: shared zero-dependency H5 engine, Douyin 1.2.2 compliance & visual safe-area QA gate, and one-command packaging.",
+  "scripts": {
+    "build": "node scripts/build-work.mjs --all",
+    "qa": "node scripts/qa-audit.mjs --all",
+    "build:001": "node scripts/build-work.mjs 001_crush_2026_squishy",
+    "build:002": "node scripts/build-work.mjs 002_2027_precision_tap",
+    "build:003": "node scripts/build-work.mjs 003_laundromat_2355",
+    "qa:001": "node scripts/qa-audit.mjs 001_crush_2026_squishy",
+    "qa:002": "node scripts/qa-audit.mjs 002_2027_precision_tap",
+    "qa:003": "node scripts/qa-audit.mjs 003_laundromat_2355"
+  }
+}

@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Work 001 V2 — Kyoto Sumi-Urushi Botanical Lacquer & Gemstone Glaze
+   Strictly follows docs/DESIGN_CONSTITUTION.md:
+   - Zero cream/beige/caramel/pale-blue/purple-dark
+   - Zero backdrop-filter, zero gradient SaaS buttons, zero explanatory copy
+   ========================================================================== */
+
+:root {
+  --lacquer-ink: #eef2ee;
+  --lacquer-muted: rgba(226, 236, 229, 0.56);
+  --lacquer-hairline: rgba(226, 236, 229, 0.22);
+  --ticket-paper: #f3f2ee;
+  --ticket-ink: #141a17;
+  --ticket-accent: #d81e3b;
+}
+
+body {
+  background: #0a100d;
+  color: var(--lacquer-ink);
+}
+
+.fx-layer {
+  pointer-events: none;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-rail {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.count-readout {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--lacquer-ink);
+  line-height: 1;
+}
+
+.timer-readout {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ff6b81;
+  line-height: 1;
+}
+
+.icon-rail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bare-icon {
+  color: var(--lacquer-ink);
+  opacity: 0.78;
+}
+
+.bare-icon:active {
+  opacity: 1;
+}
+
+.bottom-tray {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Tactile physical gem bead tray (zero text labels) */
+.bead-tray {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gem-bead {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gem-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.gem-dot::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 7px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.68);
+  transform: rotate(-32deg);
+}
+
+.gem-bead[aria-checked="true"] .gem-dot {
+  transform: scale(1.24);
+  border-color: rgba(255, 255, 255, 0.92);
+}
+
+.gem-bead[aria-checked="true"]::before {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--lacquer-ink);
+}
+
+.sprint-trigger {
+  padding: 0 12px;
+  gap: 6px;
+  border: 1px solid var(--lacquer-hairline);
+  border-radius: 999px;
+  color: var(--lacquer-ink);
+}
+
+.sprint-sec {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Archival Gallery Paper Receipt (Zero Nested Cards, Zero Gradients) */
+.ticket-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(8, 13, 10, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px max(60px, 24px) 24px 24px;
+}
+
+.ticket-sheet {
+  width: 100%;
+  max-width: 296px;
+  background: var(--ticket-paper);
+  color: var(--ticket-ink);
+  padding: 24px 22px 20px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(20, 26, 23, 0.62);
+}
+
+.ticket-stamp {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ticket-accent);
+  border: 1px solid var(--ticket-accent);
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.ticket-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ticket-count {
+  font-family: var(--font-mono);
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-unit {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgba(20, 26, 23, 0.58);
+}
+
+.ticket-rule {
+  height: 1px;
+  border-top: 1px dashed rgba(20, 26, 23, 0.28);
+}
+
+.ticket-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.ticket-row dt {
+  color: rgba(20, 26, 23, 0.6);
+}
+
+.ticket-row dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.ticket-btn {
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 12px;
+}
+
+.ticket-btn.solid {
+  background: var(--ticket-ink);
+  color: var(--ticket-paper);
+}
+
+.ticket-btn.line {
+  border: 1px solid rgba(20, 26, 23, 0.3);
+  color: var(--ticket-ink);
+}

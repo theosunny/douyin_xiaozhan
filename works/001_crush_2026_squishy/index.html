@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>脆壳糖釉</title>
+  <meta name="description" content="实时物理折光糖釉脆皮互动：点哪凹哪，真实块状碎裂剥落与双耳立体声解压体验。" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="dy-stage" id="stage" data-mode="feed">
+    <h1 class="dy-sr-only">脆壳糖釉物理解压互动</h1>
+    <canvas id="gl-canvas" class="dy-canvas" aria-label="宝石糖釉脆壳球，轻点任意位置触发局域凹陷与真实碎壳剥落"></canvas>
+    <canvas id="fx-canvas" class="dy-canvas fx-layer" aria-hidden="true"></canvas>
+
+    <div class="dy-hud">
+      <!-- Whisper-minimal top bar: bare tabular counter + 1px mute icon (ZERO pills, ZERO blur) -->
+      <header class="top-bar">
+        <div class="metric-rail">
+          <output class="count-readout" id="smashed-count" aria-label="已捏爆数量">00</output>
+          <output class="timer-readout" id="timer-val" hidden aria-label="30秒挑战倒计时">30.0</output>
+        </div>
+        <div class="icon-rail">
+          <button type="button" class="dy-btn dy-interactive bare-icon" id="btn-mode-toggle" aria-label="切换材质托盘与竞速模式">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7" cy="12" r="2.2"></circle>
+              <circle cx="12" cy="12" r="2.2"></circle>
+              <circle cx="17" cy="12" r="2.2"></circle>
+            </svg>
+          </button>
+          <button type="button" class="dy-btn dy-interactive bare-icon" id="btn-mute" aria-label="静音开关">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path id="sound-w1" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path id="sound-w2" d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
+              <line id="sound-x" x1="21.5" y1="9" x2="15.5" y2="15" hidden></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tactile physical bottom tray: pure material gem beads (ZERO SaaS buttons, ZERO text) -->
+      <footer class="bottom-tray">
+        <div class="bead-tray dy-interactive" id="bead-tray" role="radiogroup" aria-label="选择糖釉材质"></div>
+        <button type="button" class="dy-btn dy-interactive sprint-trigger" id="btn-sprint" hidden aria-label="开启30秒竞速">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"></circle>
+            <polyline points="12 9 12 13 14.5 14.5"></polyline>
+            <line x1="9" y1="2" x2="15" y2="2"></line>
+          </svg>
+          <span class="sprint-sec">30s</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Archival Kyoto Gallery Confectionery Ticket (30s Sprint Completion) -->
+    <section class="ticket-backdrop" id="ticket-modal" hidden aria-modal="true" role="dialog" aria-labelledby="ticket-no">
+      <article class="ticket-sheet">
+        <div class="ticket-head">
+          <span class="ticket-serial" id="ticket-no">NO. 2027-01</span>
+          <span class="ticket-stamp">脆壳赏味</span>
+        </div>
+        <div class="ticket-hero">
+          <strong class="ticket-count" id="res-smashed">00</strong>
+          <span class="ticket-unit">颗 / 30.0s</span>
+        </div>
+        <div class="ticket-rule" aria-hidden="true"></div>
+        <dl class="ticket-rows">
+          <div class="ticket-row"><dt>清脆指数</dt><dd id="res-crisp">99.2%</dd></div>
+          <div class="ticket-row"><dt>手速分位</dt><dd id="res-rank">TOP 4%</dd></div>
+        </dl>
+        <div class="ticket-actions">
+          <button type="button" class="dy-btn dy-interactive ticket-btn solid" id="btn-replay">再来 30s</button>
+          <button type="button" class="dy-btn dy-interactive ticket-btn line" id="btn-close-ticket">继续随手捏</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

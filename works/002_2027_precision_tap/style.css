@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Work 002 V2 — Swiss Motorsport Gunmetal Steel & Signal Red (Sinn / Braun)
+   - Zero warm brown/gold/cream/pale-blue/purple
+   - Zero backdrop-filter, zero gradient buttons, zero explanatory copy
+   ========================================================================== */
+
+:root {
+  --steel-bg: #151719;
+  --steel-ink: #f1f2f0;
+  --steel-muted: rgba(241, 242, 240, 0.54);
+  --steel-line: rgba(241, 242, 240, 0.18);
+  --signal-red: #e0241a;
+  --enamel-white: #f3f3f0;
+  --enamel-ink: #141618;
+}
+
+body {
+  background: var(--steel-bg);
+  color: var(--steel-ink);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.best-readout {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--steel-ink);
+  line-height: 1;
+}
+
+.icon-rail {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.bare-icon {
+  color: var(--steel-ink);
+  opacity: 0.78;
+}
+
+.bare-icon:active {
+  opacity: 1;
+}
+
+.bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Machined 3-position mechanical switch bank */
+.switch-bank {
+  display: inline-flex;
+  border: 1px solid var(--steel-line);
+  border-radius: 4px;
+  background: #1c1f22;
+}
+
+.mech-switch {
+  padding: 0 18px;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--steel-muted);
+  border-right: 1px solid var(--steel-line);
+}
+
+.mech-switch:last-child {
+  border-right: none;
+}
+
+.mech-switch .led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(241, 242, 240, 0.18);
+}
+
+.mech-switch[aria-checked="true"] {
+  background: #25292d;
+  color: var(--steel-ink);
+}
+
+.mech-switch[aria-checked="true"] .led {
+  background: var(--signal-red);
+}
+
+/* Observatory Calibration Plaque */
+.plaque-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(14, 16, 18, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px max(60px, 24px) 24px 24px;
+}
+
+.plaque-card {
+  width: 100%;
+  max-width: 292px;
+  background: var(--enamel-white);
+  color: var(--enamel-ink);
+  padding: 22px 20px 18px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plaque-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(20, 22, 24, 0.56);
+}
+
+.plaque-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal-red);
+}
+
+.plaque-err {
+  font-family: var(--font-mono);
+  font-size: 46px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.plaque-grade {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--signal-red);
+}
+
+.plaque-rule {
+  height: 1px;
+  background: rgba(20, 22, 24, 0.16);
+}
+
+.plaque-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plaque-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.plaque-row dt {
+  color: rgba(20, 22, 24, 0.58);
+}
+
+.plaque-row dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.plaque-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.plaque-btn {
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 12px;
+}
+
+.plaque-btn.solid {
+  background: var(--enamel-ink);
+  color: var(--enamel-white);
+}
+
+.plaque-btn.line {
+  border: 1px solid rgba(20, 22, 24, 0.28);
+  color: var(--enamel-ink);
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>00:00:00 机械秒表</title>
+  <meta name="description" content="零延迟机械精准掐表：单指按下表冠锁止红针，精确至毫秒，支持盲掐与双倍速模式。" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="dy-stage" id="stage" data-mode="feed">
+    <h1 class="dy-sr-only">2027 零点机械精准掐表</h1>
+    <canvas id="game-canvas" class="dy-canvas" aria-label="精密机械秒表，轻点屏幕压下表冠锁止指针"></canvas>
+
+    <div class="dy-hud">
+      <!-- Bare tabular best-error readout + 1px hairline icons (ZERO pills, ZERO blur, ZERO sentences) -->
+      <header class="top-bar">
+        <output class="best-readout" id="best-err" aria-label="历史最佳误差">---</output>
+        <div class="icon-rail">
+          <button type="button" class="dy-btn dy-interactive bare-icon" id="btn-plaque" hidden aria-label="查看精密校准铭牌">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="1.5"></rect>
+              <line x1="8" y1="8" x2="16" y2="8"></line>
+              <line x1="8" y1="12" x2="14" y2="12"></line>
+              <line x1="8" y1="16" x2="12" y2="16"></line>
+            </svg>
+          </button>
+          <button type="button" class="dy-btn dy-interactive bare-icon" id="btn-mode-toggle" aria-label="切换模式">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="8" x2="20" y2="8"></line>
+              <circle cx="9" cy="8" r="2"></circle>
+              <line x1="4" y1="16" x2="20" y2="16"></line>
+              <circle cx="15" cy="16" r="2"></circle>
+            </svg>
+          </button>
+          <button type="button" class="dy-btn dy-interactive bare-icon" id="btn-mute" aria-label="静音开关">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path id="sound-w1" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path id="sound-w2" d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
+              <line id="sound-x" x1="21.5" y1="9" x2="15.5" y2="15" hidden></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Machined physical 3-position selector switches (Detail mode only) -->
+      <footer class="bottom-bar">
+        <div class="switch-bank dy-interactive" id="mode-strip" hidden role="radiogroup" aria-label="切换计时档位">
+          <button type="button" class="dy-btn mech-switch" data-diff="classic" role="radio" aria-checked="true">
+            <span class="led" aria-hidden="true"></span><span>I</span>
+          </button>
+          <button type="button" class="dy-btn mech-switch" data-diff="blind" role="radio" aria-checked="false">
+            <span class="led" aria-hidden="true"></span><span>II</span>
+          </button>
+          <button type="button" class="dy-btn mech-switch" data-diff="turbo" role="radio" aria-checked="false">
+            <span class="led" aria-hidden="true"></span><span>III</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Swiss Observatory Calibration Plaque (Archival Matte Metal Card, Zero Gradients) -->
+    <section class="plaque-backdrop" id="plaque-modal" hidden aria-modal="true" role="dialog" aria-labelledby="plaque-grade">
+      <article class="plaque-card">
+        <div class="plaque-head">
+          <span class="plaque-code" id="plaque-code">CAL. 2027-I</span>
+          <span class="plaque-dot" aria-hidden="true"></span>
+        </div>
+        <div class="plaque-err" id="plaque-err">0.000s</div>
+        <div class="plaque-grade" id="plaque-grade">天文台级</div>
+        <div class="plaque-rule" aria-hidden="true"></div>
+        <dl class="plaque-meta">
+          <div class="plaque-row"><dt>精准分位</dt><dd id="plaque-pct">TOP 0.2%</dd></div>
+          <div class="plaque-row"><dt>累计掐停</dt><dd id="plaque-tries">01</dd></div>
+        </dl>
+        <div class="plaque-actions">
+          <button type="button" class="dy-btn dy-interactive plaque-btn solid" id="btn-plaque-retry">继续冲零</button>
+          <button type="button" class="dy-btn dy-interactive plaque-btn line" id="btn-plaque-close">收起</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
