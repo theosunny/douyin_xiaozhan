@@ -110,7 +110,7 @@ function nameplate(c,s,now){
   }
   if(fx?.tie || (!active && now<s.evolvingUntil)){
     box(c,20,285,260,32,12,ink)
-    caption(c,active?'追平个人纪录！再骗 1 次破纪录！':'AI Lv.'+m.level+' 进化升级 · 已记住你的套路',150,301,16,amber,251,850)
+    caption(c,active?'追平个人纪录！再躲开 1 次破纪录！':'「'+lines.ai_evolve+'」',150,301,16,amber,251,850)
   }
 }
 function selector(c,selected,y){
@@ -128,7 +128,7 @@ function duel(c,fx,m,rate) {
   const {hit,prediction,side,voice}=fx
   const accent=hit?'#ff7062':amber
   caption(c,'它猜'+direction(prediction)+'  ·  你选'+direction(side),93,398,19)
-  caption(c,hit?'被看穿！':'骗过了！',241,398,19,accent)
+  caption(c,hit?'被看穿！':'躲开了！',241,398,19,accent)
   caption(c,'「'+lines[voice]+'」',150,432,17,accent,272,650)
   line(c,17,451,283,451,'#404549')
   const miss={'反演镜像':'反着猜也没用，你又变招了','跨局记忆':'上把的习惯，这次不灵了','周期口诀':'你打乱了原来的节拍'}

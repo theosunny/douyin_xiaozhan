@@ -45,7 +45,7 @@ function evidence(m, index, prediction, pSlow) {
   }
   if (index === 4) {
     const pair = counts['hit' + wasHit]
-    const outcome = wasHit ? '被看穿' : '骗过我'
+    const outcome = wasHit ? '被看穿' : '躲开我'
     if (!pair) return '先赌你' + outcome + '后会' + action
     return outcome + '后，' + ratio(pair, same) + ' 次' + action
   }
